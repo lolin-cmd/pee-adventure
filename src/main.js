@@ -186,7 +186,7 @@ function drawBackground(t) {
     ctx.globalAlpha = 1;
   }
   if (w !== 3) {
-    const sx = W * 0.9, sy = H * 0.15;
+    const sx = W * 0.8, sy = H * 0.17;
     ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 0.12);
     ctx.fillStyle = 'rgba(255,217,61,0.45)';
     for (let i = 0; i < 8; i++) {
@@ -247,7 +247,7 @@ function drawBackground(t) {
   }
   // world landmarks
   if (w === 0) { // backyard house
-    const hx = W * 0.66, hy = gy;
+    const hx = W * 0.585, hy = gy;
     ctx.fillStyle = '#fff4e0';
     rr(hx, hy - S(2.5), S(3.1), S(2.5), S(0.12)); ctx.fill(); outline();
     ctx.fillStyle = '#e8490f';
@@ -380,15 +380,15 @@ function drawBackground(t) {
   if (w === 0) {
     ctx.fillStyle = '#d99a5b';
     for (let x = S(0.2); x < W; x += S(0.92)) {
-      rr(x, gy - S(0.78), S(0.34), S(1.0), S(0.09)); ctx.fill();
+      rr(x, gy - S(0.52), S(0.34), S(0.74), S(0.09)); ctx.fill();
       ctx.beginPath();
-      ctx.moveTo(x, gy - S(0.78)); ctx.lineTo(x + S(0.17), gy - S(1.0));
-      ctx.lineTo(x + S(0.34), gy - S(0.78)); ctx.closePath(); ctx.fill();
-      circle(x + S(0.17), gy - S(0.42), S(0.035), '#8b5a2b');
+      ctx.moveTo(x, gy - S(0.52)); ctx.lineTo(x + S(0.17), gy - S(0.72));
+      ctx.lineTo(x + S(0.34), gy - S(0.52)); ctx.closePath(); ctx.fill();
+      circle(x + S(0.17), gy - S(0.28), S(0.035), '#8b5a2b');
     }
     ctx.fillStyle = '#c98d54';
-    ctx.fillRect(0, gy - S(0.6), W, S(0.15));
-    ctx.fillRect(0, gy - S(0.2), W, S(0.15));
+    ctx.fillRect(0, gy - S(0.42), W, S(0.13));
+    ctx.fillRect(0, gy - S(0.14), W, S(0.13));
   }
   // ground with layered grass
   const ground = WORLDS[w].ground;
@@ -416,10 +416,10 @@ function drawBackground(t) {
     ctx.stroke();
   }
   const petalCols = ['#ff6bce', '#ffffff', '#ffd93d', '#ff8c42', '#a55eea'];
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 14; i++) {
     const x = rand() * W;
     const y = gy + S(0.35) + rand() * (H - gy - S(0.45));
-    detailedFlower(x, y, 0.75 + rand() * 0.7, petalCols[i % petalCols.length]);
+    detailedFlower(x, y, 0.5 + rand() * 0.45, petalCols[i % petalCols.length]);
   }
   for (let i = 0; i < 10; i++) {
     const x = rand() * W, y = gy + S(0.4) + rand() * (H - gy - S(0.5));
@@ -448,6 +448,7 @@ function drawHero(t) {
   const feetX = SX(0.78), feetY = SY(bob + jump);
   const u = view.scale;
   const P = v => v * u;
+  ellipse(feetX, SY(0) + S(0.09), S(1.15), S(0.2), 'rgba(160,120,70,0.55)');
   ellipse(feetX, SY(0) + S(0.07), S(0.95) * (1 - jump * 0.35), S(0.16), 'rgba(0,0,0,0.24)');
   ctx.save();
   ctx.translate(feetX, feetY);
@@ -850,7 +851,8 @@ function drawTrajectory(t) {
     const p = r.points[i];
     const fade = 1 - i / r.points.length * 0.55;
     ctx.globalAlpha = fade;
-    circle(SX(p.x), SY(p.y), S(0.1), r.hit === 'target' ? '#2ed573' : '#ffffff');
+    circle(SX(p.x), SY(p.y), S(0.145), 'rgba(30,58,95,0.75)');
+    circle(SX(p.x), SY(p.y), S(0.105), r.hit === 'target' ? '#2ed573' : '#ffffff');
   }
   ctx.globalAlpha = 1;
 }

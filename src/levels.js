@@ -65,7 +65,7 @@ function makeLevel(n) {
     'Fill the meter to complete the level.',
     'Fewer shots = more stars!',
     'Higher targets need a higher angle.',
-    'Try a low angle with lots of power.',
+    'Arc over the pillars to reach the flower!',
     'Green dots mean your aim will hit!',
     'You are ready for the real challenge!',
   ][n - 1] : null;
