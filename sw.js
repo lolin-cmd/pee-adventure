@@ -1,7 +1,7 @@
 // Offline cache for PEE ADVENTURE (PWA). Bump VERSION on release.
 // Network-first for code/pages so updates always reach players;
 // cache is the offline fallback.
-const VERSION = 'pee-adventure-v3-2d-drag';
+const VERSION = 'pee-adventure-v4-landscape';
 const ASSETS = [
   '.', 'index.html', 'src/style.css', 'src/main.js', 'src/levels.js',
   'src/physics.js', 'src/audio.js', 'src/storage.js',
