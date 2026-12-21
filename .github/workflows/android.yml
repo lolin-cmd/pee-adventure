@@ -14,7 +14,9 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - run: npm install --no-audit --no-fund
       - run: npm run build
-      - run: npx cap add android || true
+      # repo ships android/README.md only; remove it so Capacitor can
+      # generate the real Android project (with gradlew)
+      - run: rm -rf android && npx cap add android
       - run: npx cap sync android
       - name: Build debug APK
         working-directory: android

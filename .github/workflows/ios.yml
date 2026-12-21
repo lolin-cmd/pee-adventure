@@ -13,7 +13,7 @@ jobs:
         with: { node-version: 20 }
       - run: npm install --no-audit --no-fund
       - run: npm run build
-      - run: npx cap add ios || true
+      - run: rm -rf ios && npx cap add ios
       - run: npx cap sync ios
       - name: Build without code signing (compile check only)
         working-directory: ios/App
