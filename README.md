@@ -1,7 +1,7 @@
 # 💦 PEE ADVENTURE — AIM • SPLASH • COMPLETE!
 
-A **family-friendly 3D physics puzzle game** for Web, Android and iOS.
-Our fully-clothed cartoon hero aims his water blaster, you choose the
+A **family-friendly 2D cartoon physics puzzle game** for Web, Android and iOS.
+Our fully-clothed cartoon hero aims his cartoon water hose, you choose the
 **angle** and **power**, and the stylized cartoon water stream must splash
 the target — a toilet, bucket, flower, balloon or star — and fill the meter!
 
@@ -33,19 +33,20 @@ the target — a toilet, bucket, flower, balloon or star — and fill the meter!
 - **Offline + PWA** — service worker caches the game; progress, coins and
   unlocks save on-device (localStorage)
 - **Performance** — Low/Medium/High graphics modes, pooled particles,
-  primitive-built 3D (no heavy model downloads), runs on low-end phones
+  hand-drawn 2D cartoon shapes (no image/model downloads), runs on low-end phones
 - **Family-friendly** — no nudity or inappropriate content; just cartoon
   water, splashes and comedy. All levels are free; no ads, no fake IDs,
   no paid APIs.
 
 ## 🛠 Tech stack
 
-Three.js (3D) • vanilla JavaScript ES modules • Vite (dev/build) •
+Canvas 2D cartoon rendering (no 3D, no game-engine dependency) • vanilla JavaScript ES modules • Vite (dev/build) •
 Capacitor (Android/iOS) • Web Audio API • Service Worker PWA •
 Node test runner • GitHub Actions (CI, Pages, Android, iOS)
 
 The same codebase runs everywhere. The web version needs no build step
-(static files + CDN Three.js); Vite/Capacitor produce the native apps.
+and no CDN (pure static files, fully offline after first load);
+Vite/Capacitor produce the native apps.
 
 ## 🚀 Run locally
 
@@ -67,7 +68,7 @@ pee-adventure/
 ├── sw.js                   # offline service worker
 ├── public/icons/           # app icons (svg + 192/512 png)
 ├── src/
-│   ├── main.js             # Three.js scene, hero, UI, game flow
+│   ├── main.js             # Canvas 2D cartoon scene, hero, UI, game flow
 │   ├── physics.js          # deterministic projectile physics + solver
 │   ├── levels.js           # 100 levels / 5 worlds (structured data)
 │   ├── audio.js            # synthesized music & SFX

@@ -9,7 +9,8 @@ export const defaultSave = () => ({
   skin: 'classic',
   ownedSkins: ['classic'],
   achievements: [],
-  dailyDone: '',          // YYYY-MM-DD of last daily challenge completion
+  dailyDone: '',
+  dailyGift: '',          // YYYY-MM-DD of last daily challenge completion
   settings: { sound: true, music: true, quality: 'medium' },
 });
 
@@ -26,7 +27,7 @@ export function storeSave(save) {
 }
 
 export const SKINS = [
-  { id: 'classic', name: 'Classic Hero', price: 0, shirt: 0x2e86ff, pants: 0x34495e, cap: 0xff4757 },
+  { id: 'classic', name: 'Classic Hero', price: 0, shirt: 0xff7b2e, pants: 0x1e5aa8, cap: 0x2e86ff },
   { id: 'sunny', name: 'Sunny Splash', price: 100, shirt: 0xffd93d, pants: 0xff8c42, cap: 0x2ed573 },
   { id: 'candy', name: 'Candy Pop', price: 200, shirt: 0xff6bce, pants: 0x8e44ad, cap: 0xffffff },
   { id: 'jungle', name: 'Jungle King', price: 350, shirt: 0x27ae60, pants: 0x6d4c2f, cap: 0xf39c12 },

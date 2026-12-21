@@ -4,15 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>PEE ADVENTURE — AIM • SPLASH • COMPLETE!</title>
-<meta name="description" content="A family-friendly 3D physics puzzle game. Aim the cartoon water stream, splash the target, complete 100 levels across 5 worlds!">
+<meta name="description" content="A family-friendly 2D cartoon physics puzzle game. Aim the cartoon water stream, splash the target, complete 100 levels across 5 worlds!">
 <meta name="theme-color" content="#2e86ff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="public/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="public/icons/icon-192.png">
 <link rel="stylesheet" href="src/style.css">
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
-</script>
 </head>
 <body>
 <canvas id="game-canvas"></canvas>
@@ -27,21 +24,39 @@
 
 <!-- Main menu -->
 <div id="screen-menu" class="screen hidden">
-  <div class="logo small">💦 PEE ADVENTURE</div>
-  <div class="tagline">AIM • SPLASH • COMPLETE!</div>
-  <div class="stats-bar">
-    <span>🪙 <b id="menu-coins">0</b></span>
-    <span>⭐ <b id="menu-stars">0</b>/300</span>
-    <span>🏆 Lv <b id="menu-xp">1</b></span>
+  <div id="menu-top">
+    <div id="menu-avatar"><span id="menu-avatar-face">😄</span><span id="menu-avatar-level">LEVEL 1</span></div>
+    <div class="pill gold">🪙 <b id="menu-coins">0</b></div>
+    <div class="pill teal">⭐ <b id="menu-stars">0</b></div>
+    <div id="menu-top-btns">
+      <button class="round-btn" id="btn-menu-settings" title="Settings">⚙️</button>
+      <button class="round-btn" id="btn-menu-sound" title="Sound on/off">🔊</button>
+    </div>
   </div>
-  <button class="btn big primary" id="btn-play">▶ PLAY</button>
-  <button class="btn" id="btn-daily">📅 Daily Challenge</button>
-  <div class="btn-row">
-    <button class="btn" id="btn-shop">🛒 Shop</button>
-    <button class="btn" id="btn-achievements">🏅 Awards</button>
-    <button class="btn" id="btn-settings">⚙️ Settings</button>
+  <div class="game-logo"><span class="logo-pee">PEE</span><span class="logo-adv">ADVENTURE</span></div>
+  <div class="ribbon">AIM • SPLASH • COMPLETE!</div>
+  <div id="menu-hero-space"></div>
+  <button class="btn-play" id="btn-play">▶ PLAY</button>
+  <div id="menu-cards">
+    <button class="menu-card orange" id="btn-shop"><span class="mc-icon">🛒</span>SHOP</button>
+    <button class="menu-card purple" id="btn-daily"><span class="mc-icon">📅🏆</span>DAILY<br>CHALLENGE</button>
+    <button class="menu-card blue" id="btn-achievements"><span class="mc-icon">🏆</span>ACHIEVEMENTS</button>
+    <button class="menu-card pink" id="btn-worlds"><span class="mc-icon">🌍</span>WORLDS</button>
+  </div>
+  <div id="menu-bottom">
+    <button class="menu-mini" id="btn-gift">🎁<span>DAILY GIFT</span><small id="gift-timer"></small></button>
+    <div id="season-banner">🌊 SEASON 1: BACKYARD SPLASH! 🌊</div>
+    <button class="menu-mini" id="btn-leaderboard">🏅<span>LEADERBOARD</span></button>
   </div>
   <button class="btn ghost" id="btn-fullscreen">⛶ Fullscreen</button>
+  <span class="hidden">🏆 Lv <b id="menu-xp">1</b></span>
+</div>
+
+<!-- Leaderboard (local profile) -->
+<div id="screen-leaderboard" class="screen hidden dim">
+  <h2>🏅 Leaderboard</h2>
+  <div id="leaderboard-list" class="card-list"></div>
+  <button class="btn" data-back="menu">⬅ Back</button>
 </div>
 
 <!-- World select -->

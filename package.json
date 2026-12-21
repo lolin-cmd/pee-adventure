@@ -1,7 +1,7 @@
 {
   "name": "pee-adventure",
-  "version": "1.0.0",
-  "description": "PEE ADVENTURE \u2014 AIM, SPLASH, COMPLETE! Family-friendly 3D physics puzzle game for Web, Android and iOS.",
+  "version": "2.0.0",
+  "description": "PEE ADVENTURE \u2014 AIM, SPLASH, COMPLETE! Family-friendly 2D cartoon physics puzzle game for Web, Android and iOS.",
   "type": "module",
   "license": "MIT",
   "scripts": {
@@ -16,8 +16,7 @@
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/core": "^6.1.2",
-    "@capacitor/ios": "^6.1.2",
-    "three": "^0.160.0"
+    "@capacitor/ios": "^6.1.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2",
