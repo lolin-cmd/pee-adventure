@@ -490,8 +490,9 @@ let paused = false;
 let heroMood = 'idle';
 let moodTime = 0;
 let targetWobble = 0;
-function angle() { return parseFloat($('angle').value); }
-function power() { return parseFloat($('power').value); }
+let aimAngle = 45, aimPower = 55, aiming = false;
+function angle() { return aimAngle; }
+function power() { return aimPower; }
 
 function liveObstacles(t) {
   return level.obstacles.map((o, i) => ({
@@ -578,14 +579,11 @@ function startLevel(lv, daily = false) {
   if (lv.tutorial) tut.textContent = '💡 ' + lv.tutorial;
   updateHud();
   show(null);
-  $('btn-shoot').disabled = false;
 }
 function updateHud() {
   $('hud-shots').textContent = '💧'.repeat(Math.max(0, shotsLeft)) || '—';
   $('fill-bar').style.height = Math.min(100, fill) + '%';
   $('fill-text').textContent = Math.round(Math.min(100, fill)) + '%';
-  $('angle-val').textContent = Math.round(angle()) + '°';
-  $('power-val').textContent = Math.round(power());
 }
 
 let streamAnim = null;
@@ -594,7 +592,6 @@ function shoot(t) {
   shooting = true;
   shotsLeft--;
   updateHud();
-  $('btn-shoot').disabled = true;
   sfx.shoot();
   const target = liveTarget(t);
   const result = simulate({
@@ -605,7 +602,6 @@ function shoot(t) {
 }
 function finishShot(result, target) {
   shooting = false;
-  $('btn-shoot').disabled = false;
   if (result.hit === 'target') {
     const d = Math.hypot(result.end.x - target.x, result.end.y - target.y);
     const gained = d < target.r * 0.55 ? 100 : 60;
@@ -809,20 +805,6 @@ $('btn-reset').onclick = () => {
     show('menu');
   }
 };
-$('angle').addEventListener('input', updateHud);
-$('power').addEventListener('input', updateHud);
-$('btn-shoot').onclick = () => shoot(performance.now() / 1000);
-$('btn-restart').onclick = () => { sfx.click(); startLevel(level, isDaily); };
-$('btn-hint').onclick = () => {
-  const t = performance.now() / 1000;
-  const sol = findSolution({ ...level, obstacles: liveObstacles(t), target: liveTarget(t) }, START.x, START.y);
-  if (sol) {
-    $('angle').value = sol.angleDeg;
-    $('power').value = sol.power;
-    updateHud(); sfx.unlock();
-    toast(`💡 Try angle ${Math.round(sol.angleDeg)}° and power ${Math.round(sol.power)}`);
-  } else toast('💡 No clear shot right now — wait for the obstacle to move!');
-};
 $('btn-pause').onclick = () => { paused = true; sfx.click(); show('pause'); };
 $('btn-resume').onclick = () => { paused = false; sfx.click(); show(null); };
 $('btn-pause-restart').onclick = () => { sfx.click(); startLevel(level, isDaily); };
@@ -837,20 +819,48 @@ $('btn-victory-menu').onclick = () => { sfx.click(); show('menu'); };
 $('btn-retry').onclick = () => { sfx.click(); startLevel(level, isDaily); };
 $('btn-gameover-menu').onclick = () => { sfx.click(); show('menu'); };
 
-// drag on the scene to aim (touch + mouse)
-let dragging = false;
-canvas.addEventListener('pointerdown', e => { dragging = true; dragAim(e); });
-window.addEventListener('pointermove', e => { if (dragging) dragAim(e); });
-window.addEventListener('pointerup', () => { dragging = false; });
+// Drag anywhere to aim (mouse + touch), release to shoot. No buttons.
+let dragStart = null, dragMoved = 0;
+canvas.addEventListener('pointerdown', e => {
+  if ($('hud').classList.contains('hidden') || shooting || paused) return;
+  aiming = true; dragMoved = 0;
+  dragStart = { x: e.clientX, y: e.clientY };
+  dragAim(e);
+});
+window.addEventListener('pointermove', e => { if (aiming) dragAim(e); });
+window.addEventListener('pointerup', e => {
+  if (!aiming) return;
+  aiming = false;
+  if (dragMoved > 28 && !$('hud').classList.contains('hidden') && !shooting && !paused) {
+    shoot(performance.now() / 1000);
+  }
+  dragStart = null;
+});
 function dragAim(e) {
   if ($('hud').classList.contains('hidden') || shooting || paused) return;
   const hx = SX(START.x), hy = SY(START.y);
   const dx = e.clientX - hx, dy = hy - e.clientY;
+  if (dragStart) dragMoved = Math.max(dragMoved, Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y));
   if (dx < 10) return;
-  const ang = Math.atan2(dy, dx) * 180 / Math.PI;
-  $('angle').value = Math.max(10, Math.min(85, ang));
-  $('power').value = Math.max(10, Math.min(100, Math.hypot(dx, dy) / 4.5));
-  updateHud();
+  aimAngle = Math.max(10, Math.min(85, Math.atan2(dy, dx) * 180 / Math.PI));
+  aimPower = Math.max(10, Math.min(100, Math.hypot(dx, dy) / 4.5));
+}
+// floating angle/power label while aiming
+function drawAimLabel() {
+  if (!aiming) return;
+  const x = SX(START.x) + S(0.4), y = SY(START.y) - S(1.15);
+  const label = `${Math.round(aimAngle)}°  💪 ${Math.round(aimPower)}`;
+  ctx.font = `900 ${Math.max(15, S(0.42))}px system-ui`;
+  const w = ctx.measureText(label).width + S(0.5);
+  ctx.fillStyle = 'rgba(30,58,95,0.88)';
+  rr(x, y - S(0.42), w, S(0.62), S(0.3)); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+  ctx.fillText(label, x + w / 2, y + S(0.03));
+  // power arc around the nozzle
+  ctx.beginPath();
+  ctx.arc(SX(START.x), SY(START.y), S(0.55), -Math.PI / 2, -Math.PI / 2 + (aimPower / 100) * Math.PI * 2);
+  ctx.strokeStyle = aimPower > 80 ? '#ff4757' : aimPower > 50 ? '#ffd93d' : '#2ed573';
+  ctx.lineWidth = S(0.13); ctx.lineCap = 'round'; ctx.stroke();
 }
 
 // ---------- Main loop ----------
@@ -889,6 +899,7 @@ function animate(ts) {
   if (!$('hud').classList.contains('hidden') && !shooting && !paused) drawTrajectory(t);
   drawHero(t);
   drawParticles();
+  drawAimLabel();
 }
 
 // ---------- Init ----------

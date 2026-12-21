@@ -58,15 +58,15 @@ function makeLevel(n) {
   if (n >= 21) wind = Math.round(((rand() * 2 - 1) * (1 + difficulty * 3.5)) * 10) / 10;
 
   const tutorial = n <= 10 ? [
-    'Drag to aim, then press SHOOT!',
-    'Use the POWER slider: more power = farther splash.',
+    'Drag to aim, release to shoot!',
+    'Drag farther = more power = farther splash!',
     'Watch the dotted line - that is where the stream will go.',
     'A wall! Aim higher to splash over it.',
     'Fill the meter to complete the level.',
     'Fewer shots = more stars!',
     'Higher targets need a higher angle.',
     'Try a low angle with lots of power.',
-    'The HINT button shows a winning aim.',
+    'Green dots mean your aim will hit!',
     'You are ready for the real challenge!',
   ][n - 1] : null;
 

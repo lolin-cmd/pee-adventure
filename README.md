@@ -24,8 +24,8 @@ the target — a toilet, bucket, flower, balloon or star — and fill the meter!
 - **Real deterministic physics** — projectile motion, gravity, air drag,
   wind, obstacles, moving obstacles and moving targets; the dotted
   trajectory preview matches the real shot
-- **Controls** — drag to aim (touch/mouse), angle + power sliders,
-  SHOOT, hint, restart, pause; fullscreen
+- **Controls** — just drag to aim (touch/mouse) and release to shoot;
+  no separate buttons. Pause/restart/fullscreen in the corners
 - **Progression** — 3-star ratings, coins, XP/levels, character skin shop,
   achievements, daily challenge, level/world select with locks
 - **Sound** — synthesized music + effects (Web Audio, no audio files),
