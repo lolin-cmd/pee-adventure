@@ -65,9 +65,11 @@ let view = { scale: 40, ox: 60, groundY: 500 };
 // Levels are compressed horizontally so the hero stays BIG (35-42% of
 // screen height) in landscape while hero + target share one screen.
 function scaleLevel(lv) {
-  const k = 0.74;
-  return { ...lv, target: { ...lv.target, x: lv.target.x * k },
-           obstacles: lv.obstacles.map(o => ({ ...o, x: o.x * k })) };
+  const tx = lv.target.x * 0.74;
+  return { ...lv, target: { ...lv.target, x: tx },
+           obstacles: lv.obstacles.map((o, i) => ({
+             ...o, x: Math.min(tx - 1.3, Math.max(3.7 + i * 1.5, o.x * 0.74 + 0.9)),
+           })) };
 }
 function computeView() {
   const needW = level.target.x + 5.4;
@@ -186,7 +188,7 @@ function drawBackground(t) {
     ctx.globalAlpha = 1;
   }
   if (w !== 3) {
-    const sx = W * 0.8, sy = H * 0.17;
+    const sx = W * 0.76, sy = H * 0.21;
     ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 0.12);
     ctx.fillStyle = 'rgba(255,217,61,0.45)';
     for (let i = 0; i < 8; i++) {
@@ -212,7 +214,7 @@ function drawBackground(t) {
   // rainbow (backyard/candy)
   if (w === 0 || w === 1) {
     const cols = ['#ff6b6b', '#ffa502', '#ffd93d', '#2ed573', '#4fc3f7', '#a55eea'];
-    ctx.globalAlpha = 0.5; ctx.lineCap = 'round';
+    ctx.globalAlpha = 0.34; ctx.lineCap = 'round';
     cols.forEach((c, i) => {
       ctx.beginPath();
       ctx.arc(W * 0.52, gy, S(7.6 - i * 0.34), Math.PI * 1.08, Math.PI * 1.92);
@@ -247,7 +249,7 @@ function drawBackground(t) {
   }
   // world landmarks
   if (w === 0) { // backyard house
-    const hx = W * 0.585, hy = gy;
+    const hx = W * 0.5, hy = gy;
     ctx.fillStyle = '#fff4e0';
     rr(hx, hy - S(2.5), S(3.1), S(2.5), S(0.12)); ctx.fill(); outline();
     ctx.fillStyle = '#e8490f';
@@ -349,7 +351,8 @@ function drawBackground(t) {
   for (let i = 0; i < 10; i++) {
     const x = SX(-1.5 + rand() * (level.target.x + 5));
     if (w === 0) {
-      if (i % 3 === 0) detailedTree(x, gy + S(0.05), 0.85 + rand() * 0.5);
+      const nearHouse = x > W * 0.46 && x < W * 0.72;
+      if (i % 3 === 0 && !nearHouse) detailedTree(x, gy + S(0.05), 0.85 + rand() * 0.5);
       else bush(x, gy + S(0.08), 0.8 + rand() * 0.6);
     } else if (w === 1) {
       ctx.fillStyle = '#ffffff'; rr(x - S(0.06), gy - S(1.6), S(0.12), S(1.6), S(0.05)); ctx.fill();
@@ -379,7 +382,7 @@ function drawBackground(t) {
   // fence (backyard) / platform edge
   if (w === 0) {
     ctx.fillStyle = '#d99a5b';
-    for (let x = S(0.2); x < W; x += S(0.92)) {
+    for (let x = SX(2.7); x < W; x += S(0.92)) {
       rr(x, gy - S(0.52), S(0.34), S(0.74), S(0.09)); ctx.fill();
       ctx.beginPath();
       ctx.moveTo(x, gy - S(0.52)); ctx.lineTo(x + S(0.17), gy - S(0.72));
@@ -387,8 +390,8 @@ function drawBackground(t) {
       circle(x + S(0.17), gy - S(0.28), S(0.035), '#8b5a2b');
     }
     ctx.fillStyle = '#c98d54';
-    ctx.fillRect(0, gy - S(0.42), W, S(0.13));
-    ctx.fillRect(0, gy - S(0.14), W, S(0.13));
+    ctx.fillRect(SX(2.7), gy - S(0.42), W, S(0.13));
+    ctx.fillRect(SX(2.7), gy - S(0.14), W, S(0.13));
   }
   // ground with layered grass
   const ground = WORLDS[w].ground;
@@ -416,10 +419,10 @@ function drawBackground(t) {
     ctx.stroke();
   }
   const petalCols = ['#ff6bce', '#ffffff', '#ffd93d', '#ff8c42', '#a55eea'];
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 10; i++) {
     const x = rand() * W;
     const y = gy + S(0.35) + rand() * (H - gy - S(0.45));
-    detailedFlower(x, y, 0.5 + rand() * 0.45, petalCols[i % petalCols.length]);
+    detailedFlower(x, y, 0.34 + rand() * 0.3, petalCols[i % petalCols.length]);
   }
   for (let i = 0; i < 10; i++) {
     const x = rand() * W, y = gy + S(0.4) + rand() * (H - gy - S(0.5));
@@ -809,7 +812,7 @@ function splash(x, y, count = 80, color = '#4fc3f7') {
     spawn(x, y, Math.cos(a) * sp, Math.abs(Math.sin(a)) * sp + 2.2,
       0.6 + Math.random() * 0.6, color, 0.06 + Math.random() * 0.09);
   }
-  for (let i = 0; i < 14; i++) { // bubbles float up
+  for (let i = 0; i < 10; i++) { // bubbles float up
     spawn(x + (Math.random() - 0.5), y, (Math.random() - 0.5) * 0.6, 1 + Math.random(),
       1 + Math.random(), 'rgba(190,235,255,0.85)', 0.07 + Math.random() * 0.08, -1.5);
   }
@@ -852,7 +855,7 @@ function drawTrajectory(t) {
     const fade = 1 - i / r.points.length * 0.55;
     ctx.globalAlpha = fade;
     circle(SX(p.x), SY(p.y), S(0.145), 'rgba(30,58,95,0.75)');
-    circle(SX(p.x), SY(p.y), S(0.105), r.hit === 'target' ? '#2ed573' : '#ffffff');
+    circle(SX(p.x), SY(p.y), S(0.105), r.hit === 'target' ? '#2ed573' : r.hit === 'obstacle' ? '#ff4757' : '#ffffff');
   }
   ctx.globalAlpha = 1;
 }
