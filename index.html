@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>PEE ADVENTURE — AIM • SPLASH • COMPLETE!</title>
+<meta name="description" content="A family-friendly 3D physics puzzle game. Aim the cartoon water stream, splash the target, complete 100 levels across 5 worlds!">
+<meta name="theme-color" content="#2e86ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="public/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="public/icons/icon-192.png">
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<!-- Splash -->
+<div id="screen-splash" class="screen">
+  <div class="logo">💦 PEE<br>ADVENTURE</div>
+  <div class="tagline">AIM • SPLASH • COMPLETE!</div>
+  <div class="loading-bar"><div id="loading-fill"></div></div>
+  <div id="loading-text">Loading…</div>
+</div>
+
+<!-- Main menu -->
+<div id="screen-menu" class="screen hidden">
+  <div class="logo small">💦 PEE ADVENTURE</div>
+  <div class="tagline">AIM • SPLASH • COMPLETE!</div>
+  <div class="stats-bar">
+    <span>🪙 <b id="menu-coins">0</b></span>
+    <span>⭐ <b id="menu-stars">0</b>/300</span>
+    <span>🏆 Lv <b id="menu-xp">1</b></span>
+  </div>
+  <button class="btn big primary" id="btn-play">▶ PLAY</button>
+  <button class="btn" id="btn-daily">📅 Daily Challenge</button>
+  <div class="btn-row">
+    <button class="btn" id="btn-shop">🛒 Shop</button>
+    <button class="btn" id="btn-achievements">🏅 Awards</button>
+    <button class="btn" id="btn-settings">⚙️ Settings</button>
+  </div>
+  <button class="btn ghost" id="btn-fullscreen">⛶ Fullscreen</button>
+</div>
+
+<!-- World select -->
+<div id="screen-worlds" class="screen hidden">
+  <h2>Choose a World</h2>
+  <div id="world-list" class="card-list"></div>
+  <button class="btn" data-back="menu">⬅ Back</button>
+</div>
+
+<!-- Level select -->
+<div id="screen-levels" class="screen hidden">
+  <h2 id="levels-title">Levels</h2>
+  <div id="level-grid"></div>
+  <button class="btn" data-back="worlds">⬅ Back</button>
+</div>
+
+<!-- Shop -->
+<div id="screen-shop" class="screen hidden">
+  <h2>🛒 Character Shop</h2>
+  <div class="stats-bar"><span>🪙 <b id="shop-coins">0</b></span></div>
+  <div id="skin-list" class="card-list"></div>
+  <button class="btn" data-back="menu">⬅ Back</button>
+</div>
+
+<!-- Achievements -->
+<div id="screen-achievements" class="screen hidden">
+  <h2>🏅 Achievements</h2>
+  <div id="achievement-list" class="card-list"></div>
+  <button class="btn" data-back="menu">⬅ Back</button>
+</div>
+
+<!-- Settings -->
+<div id="screen-settings" class="screen hidden">
+  <h2>⚙️ Settings</h2>
+  <label class="setting">🔊 Sound <input type="checkbox" id="set-sound"></label>
+  <label class="setting">🎵 Music <input type="checkbox" id="set-music"></label>
+  <label class="setting">🎨 Graphics
+    <select id="set-quality">
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+  </label>
+  <button class="btn danger" id="btn-reset">🗑 Reset Progress</button>
+  <button class="btn" data-back="menu">⬅ Back</button>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="hud-top">
+    <button class="icon-btn" id="btn-pause">⏸</button>
+    <div id="hud-level">Level 1</div>
+    <div id="hud-shots">💧💧💧</div>
+    <button class="icon-btn" id="btn-restart">↻</button>
+  </div>
+  <div id="hud-wind" class="hidden">🌬 Wind <span id="wind-val"></span></div>
+  <div id="tutorial" class="hidden"></div>
+  <div id="fill-wrap"><div id="fill-bar"></div><span id="fill-text">0%</span></div>
+  <div id="hud-bottom">
+    <div class="slider-box">
+      <label>🎯 Angle <span id="angle-val">45°</span></label>
+      <input type="range" id="angle" min="10" max="85" value="45" step="0.5">
+    </div>
+    <div class="slider-box">
+      <label>💪 Power <span id="power-val">55</span></label>
+      <input type="range" id="power" min="10" max="100" value="55" step="0.5">
+    </div>
+    <button class="icon-btn" id="btn-hint">💡</button>
+    <button id="btn-shoot">💦 SHOOT</button>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="screen-pause" class="screen hidden dim">
+  <h2>⏸ Paused</h2>
+  <button class="btn primary" id="btn-resume">▶ Resume</button>
+  <button class="btn" id="btn-pause-restart">↻ Restart Level</button>
+  <button class="btn" id="btn-pause-menu">🏠 Main Menu</button>
+</div>
+
+<!-- Victory -->
+<div id="screen-victory" class="screen hidden dim">
+  <h2>🎉 SPLASH-TASTIC!</h2>
+  <div id="victory-stars">⭐⭐⭐</div>
+  <div id="victory-rewards"></div>
+  <button class="btn big primary" id="btn-next">Next Level ➡</button>
+  <div class="btn-row">
+    <button class="btn" id="btn-victory-replay">↻ Replay</button>
+    <button class="btn" id="btn-victory-menu">🏠 Menu</button>
+  </div>
+</div>
+
+<!-- Game over -->
+<div id="screen-gameover" class="screen hidden dim">
+  <h2>😅 So Close!</h2>
+  <p id="gameover-text">The target is still dry…</p>
+  <button class="btn big primary" id="btn-retry">↻ Try Again</button>
+  <button class="btn" id="btn-gameover-menu">🏠 Menu</button>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
